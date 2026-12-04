@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一只柚独立摄影工作室 · 订单图片生成器</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="一只柚独立摄影工作室首页">
+        <span class="brand-mark">柚</span>
+        <span><b>一只柚独立摄影工作室</b><small>YIZHIYOU PHOTO STUDIO</small></span>
+      </a>
+      <div class="topbar-note"><i></i> 信息仅保存在当前浏览器</div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <span class="eyebrow">ORDER IMAGE MAKER</span>
+        <h1>把拍摄信息，整理成一张<br><em>好看又清楚</em>的订单图。</h1>
+      </div>
+      <p>填写左侧内容，右侧实时生成订单卡片。<br>确认无误后，可直接导出高清 PNG 图片。</p>
+    </section>
+
+    <section class="workspace">
+      <form class="form-panel" id="orderForm">
+        <div class="panel-heading">
+          <div><span>01</span><h2>订单信息</h2></div>
+          <button type="button" class="text-button" id="resetBtn">恢复示例</button>
+        </div>
+
+        <div class="field-grid">
+          <label class="field"><span>订单日期</span><input id="orderDate" type="date" /></label>
+          <div class="field time-range-field">
+            <span>拍摄时间</span>
+            <div class="time-range">
+              <input id="shootStart" type="time" aria-label="拍摄开始时间" />
+              <i>至</i>
+              <input id="shootEnd" type="time" aria-label="拍摄结束时间" />
+            </div>
+          </div>
+          <label class="field field-wide"><span>拍摄地点</span><input id="location" type="text" placeholder="Tenerife 黑沙滩" maxlength="36" /></label>
+          <label class="field"><span>拍摄时长</span><div class="input-unit"><input id="duration" type="number" min="0.5" step="0.5" /><b>小时</b></div></label>
+          <label class="field"><span>拍摄人数</span><div class="input-unit"><input id="people" type="number" min="1" step="1" /><b>人</b></div></label>
+        </div>
+
+        <div class="section-label"><span>费用信息</span><i></i></div>
+        <div class="field-grid">
+          <label class="field"><span>拍摄费用</span><div class="input-unit currency"><b>€</b><input id="fee" type="number" min="0" step="50" /></div></label>
+          <label class="field"><span>已付定金</span><div class="input-unit currency"><b>¥</b><input id="deposit" type="number" min="0" step="100" /></div></label>
+        </div>
+
+        <label class="field notes-field"><span>备注 <small>选填</small></span><textarea id="notes" rows="5" maxlength="150" placeholder="请输入订单说明或注意事项">
+1. 迟到15分钟也算在拍摄时间内，迟到30分钟自动取消订单，不退还定金。
+2. 拍摄时间可修改，请在48小时前询问是否可以修改日期，也可以逾期一年之内都可以。
+3. 有特定喜欢的风格可以提前跟工作室沟通。</textarea></label>
+
+        <div class="summary-strip">
+          <span>待付尾款</span>
+          <div class="balance-input"><b>€</b><input id="balance" type="number" min="0" step="10" aria-label="待付尾款" /></div>
+          <small>可根据订单情况单独修改</small>
+        </div>
+      </form>
+
+      <aside class="preview-panel">
+        <div class="panel-heading">
+          <div><span>02</span><h2>订单预览</h2></div>
+          <span class="live-badge"><i></i>实时更新</span>
+        </div>
+
+        <div class="card-stage">
+          <article class="order-card" id="orderCard">
+            <div class="card-orbit orbit-one"></div><div class="card-orbit orbit-two"></div>
+            <header class="card-header">
+              <div><span class="card-kicker">PHOTOGRAPHY SERVICE</span><h3>拍摄服务确认单</h3></div>
+              <span class="card-logo">柚</span>
+            </header>
+            <div class="card-rule"><i></i><span>ORDER DETAILS</span></div>
+            <div class="card-details">
+              <div class="detail"><small>订单日期</small><strong id="pDate">—</strong></div>
+              <div class="detail"><small>拍摄时间</small><strong id="pTime">—</strong></div>
+              <div class="detail detail-wide"><small>拍摄地点</small><strong id="pLocation">—</strong></div>
+              <div class="detail"><small>拍摄时长</small><strong id="pDuration">—</strong></div>
+              <div class="detail"><small>拍摄人数</small><strong id="pPeople">—</strong></div>
+            </div>
+            <div class="price-box">
+              <div><small>拍摄费用</small><strong id="pFee">€ 50</strong></div>
+              <div><small>已付定金</small><strong id="pDeposit">¥ 0</strong></div>
+              <div class="balance"><small>待付尾款</small><strong id="pBalance">€ 50</strong></div>
+            </div>
+            <div class="card-notes"><span>备注</span><p id="pNotes">—</p></div>
+            <footer class="card-footer"><span>THANK YOU FOR YOUR TRUST</span><i></i><b>一只柚独立摄影工作室</b></footer>
+          </article>
+        </div>
+        <button class="export-button" id="exportBtn" type="button"><span>↓</span> 导出高清 PNG</button>
+        <p class="export-hint">建议导出后检查信息，再发送给客户</p>
+      </aside>
+    </section>
+  </main>
+  <canvas id="exportCanvas" width="1080" height="1440" hidden></canvas>
+  <div class="toast" id="toast">订单图片已保存</div>
+  <script src="app.js"></script>
+</body>
+</html>
