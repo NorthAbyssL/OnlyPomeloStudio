@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>订单日历 · 一只柚独立摄影工作室</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="calendar.css" />
+  <link rel="stylesheet" href="calendar-edit.css" />
+</head>
+<body>
+  <main class="app-shell calendar-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">柚</span><span><b>一只柚独立摄影工作室</b><small>YIZHIYOU PHOTO STUDIO</small></span></a>
+      <nav class="site-nav"><a href="index.html">制作订单</a><a class="active" href="calendar.html">订单日历</a></nav>
+    </header>
+
+    <section class="calendar-intro">
+      <div><span class="eyebrow">BOOKING CALENDAR</span><h1>订单日历</h1><p>所有订单仅保存在当前浏览器中。</p></div>
+      <a class="new-order-button" href="index.html">＋ 新建订单</a>
+    </section>
+
+    <section class="calendar-panel">
+      <header class="calendar-toolbar">
+        <div class="month-controls"><button id="prevMonth" aria-label="上个月">←</button><h2 id="monthTitle"></h2><button id="nextMonth" aria-label="下个月">→</button></div>
+        <div class="calendar-stats"><strong id="orderCount">0</strong><span>本月订单</span><button id="todayBtn">回到本月</button></div>
+      </header>
+      <div class="weekdays"><span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>周日</span></div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </section>
+  </main>
+
+  <dialog class="order-dialog" id="orderDialog">
+    <button class="dialog-close" id="closeDialog" aria-label="关闭">×</button>
+    <span class="dialog-kicker">BOOKING DETAILS</span>
+    <h2 id="dialogDate"></h2>
+    <form class="calendar-edit-form" id="calendarEditForm">
+      <label class="wide"><span>拍摄日期</span><input id="editOrderDate" type="date" required /></label>
+      <div class="calendar-form-field wide">
+        <span>拍摄时间</span>
+        <div class="time-range">
+          <input id="editShootStart" type="time" aria-label="拍摄开始时间" />
+          <i>至</i>
+          <input id="editShootEnd" type="time" aria-label="拍摄结束时间" />
+        </div>
+      </div>
+      <label class="wide"><span>拍摄地点</span><input id="editLocation" type="text" /></label>
+      <label><span>拍摄时长（小时）</span><input id="editDuration" type="number" min="0.5" step="0.5" /></label>
+      <label><span>拍摄人数</span><input id="editPeople" type="number" min="1" step="1" /></label>
+      <label class="wide"><span>拍摄风格</span><input id="editStyle" type="text" /></label>
+      <label><span>拍摄费用（€）</span><input id="editFee" type="number" min="0" step="10" /></label>
+      <label><span>已付定金（¥）</span><input id="editDeposit" type="number" min="0" step="100" /></label>
+      <label><span>待付尾款（€）</span><input id="editBalance" type="number" min="0" step="10" /></label>
+      <label class="wide"><span>费用补充</span><input id="editFeeNote" type="text" /></label>
+      <label class="wide"><span>备注</span><textarea id="editNotes" rows="4"></textarea></label>
+    </form>
+    <div class="dialog-actions"><button class="save-order" id="saveOrder" type="button">保存修改</button><button id="deleteOrder" type="button">删除订单</button></div>
+  </dialog>
+
+  <script src="storage.js"></script>
+  <script src="calendar.js"></script>
+</body>
+</html>

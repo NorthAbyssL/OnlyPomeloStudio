@@ -13,7 +13,7 @@
         <span class="brand-mark">柚</span>
         <span><b>一只柚独立摄影工作室</b><small>YIZHIYOU PHOTO STUDIO</small></span>
       </a>
-      <div class="topbar-note"><i></i> 信息仅保存在当前浏览器</div>
+      <nav class="site-nav"><a class="active" href="index.html">制作订单</a><a href="calendar.html">订单日历</a></nav>
     </header>
 
     <section class="intro">
@@ -44,18 +44,20 @@
           <label class="field field-wide"><span>拍摄地点</span><input id="location" type="text" placeholder="Tenerife 黑沙滩" maxlength="36" /></label>
           <label class="field"><span>拍摄时长</span><div class="input-unit"><input id="duration" type="number" min="0.5" step="0.5" /><b>小时</b></div></label>
           <label class="field"><span>拍摄人数</span><div class="input-unit"><input id="people" type="number" min="1" step="1" /><b>人</b></div></label>
+          <label class="field field-wide"><span>拍摄风格</span><input id="style" type="text" placeholder="无" maxlength="36" /></label>
         </div>
 
         <div class="section-label"><span>费用信息</span><i></i></div>
         <div class="field-grid">
           <label class="field"><span>拍摄费用</span><div class="input-unit currency"><b>€</b><input id="fee" type="number" min="0" step="50" /></div></label>
           <label class="field"><span>已付定金</span><div class="input-unit currency"><b>¥</b><input id="deposit" type="number" min="0" step="100" /></div></label>
+          <label class="field field-wide"><span>费用补充</span><input id="feeNote" type="text" placeholder="无" /></label>
         </div>
 
         <label class="field notes-field"><span>备注 <small>选填</small></span><textarea id="notes" rows="5" maxlength="150" placeholder="请输入订单说明或注意事项">
-1. 迟到15分钟也算在拍摄时间内，迟到30分钟自动取消订单，不退还定金。
-2. 拍摄时间可修改，请在48小时前询问是否可以修改日期，也可以逾期一年之内都可以。
-3. 有特定喜欢的风格可以提前跟工作室沟通。</textarea></label>
+          1. 迟到15分钟也算在拍摄时间内，迟到30分钟自动取消订单，不退还定金。
+          2. 拍摄时间可修改，请在48小时前询问是否可以修改日期，也可以逾期一年之内都可以。
+          3. 有特定喜欢的风格可以提前跟工作室沟通。</textarea></label>
 
         <div class="summary-strip">
           <span>待付尾款</span>
@@ -84,7 +86,9 @@
               <div class="detail detail-wide"><small>拍摄地点</small><strong id="pLocation">—</strong></div>
               <div class="detail"><small>拍摄时长</small><strong id="pDuration">—</strong></div>
               <div class="detail"><small>拍摄人数</small><strong id="pPeople">—</strong></div>
+              <div class="detail detail-wide"><small>拍摄风格</small><strong id="pStyle">—</strong></div>
             </div>
+            <p class="card-fee-note" id="pFeeNote"></p>
             <div class="price-box">
               <div><small>拍摄费用</small><strong id="pFee">€ 50</strong></div>
               <div><small>已付定金</small><strong id="pDeposit">¥ 0</strong></div>
@@ -95,12 +99,15 @@
           </article>
         </div>
         <button class="export-button" id="exportBtn" type="button"><span>↓</span> 导出高清 PNG</button>
+        <button class="calendar-save-button" id="saveCalendarBtn" type="button"><span>＋</span> 保存到订单日历</button>
+        <a class="calendar-link" href="calendar.html">查看订单日历 →</a>
         <p class="export-hint">建议导出后检查信息，再发送给客户</p>
       </aside>
     </section>
   </main>
   <canvas id="exportCanvas" width="1080" height="1440" hidden></canvas>
   <div class="toast" id="toast">订单图片已保存</div>
+  <script src="storage.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,9 @@
+.order-dialog{width:min(650px,calc(100% - 32px));max-height:90vh;overflow:auto}
+.calendar-edit-form{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:20px;background:#f2ece2}
+.calendar-edit-form label,.calendar-form-field{display:block}
+.calendar-edit-form .wide{grid-column:1/-1}
+.calendar-edit-form span{display:block;margin-bottom:6px;color:var(--muted);font-size:9px}
+.calendar-edit-form input,.calendar-edit-form textarea{background:#fffdf9}
+.calendar-edit-form textarea{resize:vertical}
+.dialog-actions .save-order{border-color:var(--rust);background:var(--rust);color:#fff}
+@media(max-width:520px){.calendar-edit-form{grid-template-columns:1fr}.calendar-edit-form .wide{grid-column:auto}}
