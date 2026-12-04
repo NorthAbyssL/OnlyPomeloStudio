@@ -33,7 +33,8 @@ function makeChip(order) {
   button.type = 'button';
   const time = document.createElement('b');
   const location = document.createElement('span');
-  time.textContent = `${order.shootStart || '—'}–${order.shootEnd || '—'} · ${order.style || '拍摄'}`;
+  const timeLabel = order.shootStart || order.shootEnd ? `${order.shootStart || '—'}–${order.shootEnd || '—'}` : '时间未定';
+  time.textContent = `${timeLabel} · ${order.style || '拍摄'}`;
   location.textContent = `${order.location || '地点待定'} · ${order.people || '—'}人`;
   button.append(time, location);
   button.addEventListener('click', () => openOrder(order));
