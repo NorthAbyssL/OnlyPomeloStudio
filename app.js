@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const fields = ['orderDate','shootStart','shootEnd','location','duration','people','fee','deposit','balance','notes'];
-const sample = {orderDate:'2026-12-18',shootStart:'16:00',shootEnd:'18:00',location:'Tenerife黑沙滩',duration:'2',people:'2',fee:'50',deposit:'800',balance:'50',notes:'1. 迟到15分钟也算在拍摄时间内，迟到30分钟自动取消订单，不退还定金。\n2. 拍摄时间可修改，请在48小时前询问是否可以修改日期，也可以逾期一年之内都可以。\n3. 有特定喜欢的风格可以提前跟工作室沟通。'};
+const sample = {orderDate:'2026-12-18',shootStart:'16:00',shootEnd:'18:00',location:'Tenerife黑沙滩',duration:'2',people:'2',fee:'50',deposit:'100',balance:'50',notes:'1. 迟到15分钟也算在拍摄时间内，迟到30分钟自动取消订单，不退还定金。\n2. 拍摄时间可修改，请在48小时前询问是否可以修改日期，也可以逾期一年之内都可以。\n3. 有特定喜欢的风格可以提前跟工作室沟通。'};
 const money = (n, symbol='¥') => `${symbol} ${Math.max(0,Number(n)||0).toLocaleString('zh-CN')}`;
 function render(){
   const v=Object.fromEntries(fields.map(k=>[k,$(k).value]));
